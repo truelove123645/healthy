@@ -1,0 +1,17 @@
+[Unit]
+Description=Healthy Diet Tracker Flask Application
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+WorkingDirectory=/home/admin/.openclaw/workspace/myweb/healthy
+Environment="PATH=/usr/bin:/usr/local/bin"
+ExecStart=/usr/bin/python3 app.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/tmp/healthy-app.log
+StandardError=append:/tmp/healthy-app.log
+
+[Install]
+WantedBy=multi-user.target
