@@ -330,7 +330,7 @@
 
   <!-- Date row -->
   <div class="dash-date-row">
-    <span class="dash-date-label">当前日期：<strong id="dashDateLabel">2026-04-28</strong></span>
+    <span class="dash-date-label">当前日期：<strong id="dashDateLabel"></strong></span>
     <span>
       <button class="btn btn-xs btn-outline" id="backToTodayBtn" onclick="backToToday()" style="display:none;">返回今天</button>
       <span class="skip-tag" id="skipTag" style="display:none;">已跳过</span>
@@ -546,7 +546,8 @@ function userKey(key) {
 }
 
 function todayStr() {
-  return '2026-04-28';
+  var date = new Date();
+  return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
 }
 
 function getTodayRecord() {
@@ -660,7 +661,7 @@ function handleInit() {
   setStorage(userKey('user'), user);
   setStorage(userKey('hasInitialized'), true);
 
-  var startDate = todayStr(); // "2026-04-28"
+  var startDate = todayStr();
   setStorage(userKey('currentDate'), startDate);
   var records = getStorage(userKey('dailyRecords'), {});
   if (!records[startDate]) {
